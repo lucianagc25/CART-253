@@ -108,11 +108,34 @@ function draw() {
 
         //position the head in the upper section of the card 
         let assembledY = cardY + cardHeight * 0.20; // this positions the head 20% of the way down the tarot card no matter its dimensions 
-
-
         image(assembledHead, assembledX, assembledY, assembledWidth, assembledHeight)
     }
 
+    if (assembledChest !== null) {
+        //set the width and calculate the proportinal height 
+        let assembledWidth = 120;
+        let assembledHeight = assembledWidth * assembledChest.height / assembledChest.width;
+
+        //center the head horizontally inside the tarot card
+        let assembledX = cardX + (cardWidth - assembledWidth)/ 2;
+
+        //position the head in the upper section of the card 
+        let assembledY = cardY + cardHeight * 0.40; // this positions the head 40% of the way down the tarot card no matter its dimensions 
+        image(assembledChest, assembledX, assembledY, assembledWidth, assembledHeight)
+    }
+
+    if (assembledLegs !== null) {
+        //set the width and calculate the proportinal height 
+        let assembledWidth = 120;
+        let assembledHeight = assembledWidth * assembledLegs.height / assembledLegs.width;
+
+        //center the head horizontally inside the tarot card
+        let assembledX = cardX + (cardWidth - assembledWidth)/ 2;
+
+        //position the head in the upper section of the card 
+        let assembledY = cardY + cardHeight * 0.60; // this positions the head 60% of the way down the tarot card no matter its dimensions 
+        image(assembledLegs, assembledX, assembledY, assembledWidth, assembledHeight)
+    }
 
      //function calls
     fallingImages(heads, headX, headY, assembledHead);
