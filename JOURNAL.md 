@@ -41,4 +41,20 @@ The last thing I tried to work on was the mouse interaction. I started experimen
 
 
 Week 2 
-This week, 
+This week, I continued working on the project focusing primarly on developing the interaction between the user and the falling images, as well as figuring out how to assemble the different body parts inside the tarot card. I encountered a lot of technical and visual challenges that made me reconsider some of my initial programming and design decisions. 
+
+I started by dividing the interaction into three different actions using mousePressed(), mouseDragged(), and mouseReleased(). To simplify the process, I experimented exclusively with the head images before implementing the interaction with the rest of the body parts. 
+
+The first challenge was figuring out how to stop an indivisual image from falling without interrupting the movement of the others. Here, I spent too much time in p5js.org trying to figure how to use break and continue, so i figured that while break stops a loop entirely, continue skips a specific interation. This was particularly useful inside my fallingImages() function because now I could skip the falling movement of the image when the user is holding it but will keep falling if the user releases. 
+
+Then I needed to work on moving the images. I remembered in class using "index" but I didnt completely understood it, but for what we learned I knew it would need it. Like, at first, I didnt understand why I needed to store both the image and the index, but after hours of watchig youtube videos, I understood that the index was what  allowed me to access and change its cordinates within the arrays. I also introduced offsetX and offsetY to keep track of where the user clicked within the image so that it wouldnt suddenly jump to different position when being dragged. 
+
+Another thing that confused me was why I had to change the variables I had already created for the tarot card. Since the card was already appearing on the screen, I didnt undestand why I couldnt simply use its coordinates inside mouseReleased(). I thought that declaring cardX and cardY globally would work, but I also had to remove "let" from draw(). Because by keeping let, I was creating another set of variables with the same names that only existed inside draw(). This meant that the local variables had the correct coordinates to display the card, but the global ones remained undefined. When mouseReleassed() tried to use global coordinates for collision detection, it didnt have the actual position of the card. Removing "let" allowed me to update the global variables directly so that both functions could work with the same coordinates. 
+
+Once I got the interaction to work with the heads, I started applying the same logic to the rest of the body parts by creating a reusable function called catchImage(). I encoutered another problem here where I could click and hold an image, but apart from the heads, the other body parts would dissapear as sspn as I released them inside the card. I used console.log to check if the problem was the collision detection, but the console said that the drop was successfull. Eventually, I figured out that I was storing the images and removing them from the falling animation without displaying them again inside the draw, very common mistake. 
+
+Once all three body parts were staying inside the card, I started noticing problems with their size and position. There was too much space between them, and some images were much larger than others. I had the idea of making them overlap could help so they would look more proportionate, and they would look more like a collage. However, at the start I did not consider the order in which I displayed the images, so I switch the position by putting the code of the legs first, then the chest, and then the head. Then the most time consuming part was changing the widths and heights of the images without changing the entire code. After multiple tries, I deep down nes the problem was the sixe of the png files, because some of them had a transparent space. So, I had to go back to photoshop, crop them, edit them, and even had to replace some of them.
+
+I am going to keep working on it so I hope to not encouter more gigantic time consuming issues. 
+
+
