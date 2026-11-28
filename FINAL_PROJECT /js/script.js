@@ -22,9 +22,9 @@ let cardHeight;
 let cardX;
 let cardY;
 
-let assembledHeadWidth = 100;
-let assembledChestWidth = 180;
-let assembledLegsWidth = 150;
+let assembledHeadHeight = 110;
+let assembledChestHeight = 180;
+let assembledLegsHeight = 220;
 
 //stores the image that the user catches 
 let selectedImage= null;
@@ -100,31 +100,54 @@ function draw() {
     //display the card
     image(assemblyCard, cardX, cardY, cardWidth, cardHeight);
 
-    let assembledHeadWidth = 100;
-    let assembledChestWidth = 180;
-    let assembledLegsWidth = 150;
+   
+    let assembledHeadWidth = 110;
+    let assembledChestWidth = 150;
+    let assembledLegsWidth = 140;
+    
 
-    // display the assembled head only after a successfull drop 
+    
     if (assembledHead !== null) {
         
-        assembledHeadHeight = assembledHeadWidth * assembledHead.height / assembledHead.width;
+        assembledHeadWidth = assembledHeadHeight * assembledHead.width / assembledHead.height;
     }
 
     if (assembledChest !== null) {
         
-        assembledChestHeight = assembledChestWidth * assembledChest.height / assembledChest.width;
+        assembledChestWidth = assembledChestHeight * assembledChest.width / assembledChest.height;
     }
     
 
     if (assembledLegs !== null) {
     
-        assembledLegsHeight = assembledLegsWidth * assembledLegs.height / assembledLegs.width;
+        assembledLegsWidth = assembledLegsHeight * assembledLegs.width / assembledLegs.height;
     }
 
     //vertical position of each assembled body part 
-    let assembledHeadY = cardY + cardHeaight * 0.15;
-    let assembledChestY = assembledHeadY + assembledHeadHeight;
-    let assembledLegsY = sassembledChestY + assembledChestHeight; 
+    let assembledHeadY = cardY + cardHeight * 0.12;
+    let assembledChestY = assembledHeadY + assembledHeadHeight - 35;
+    let assembledLegsY = assembledChestY + assembledChestHeight - 40; 
+
+    //display the assembled images
+
+    if (assembledLegs !== null) {
+        let assembledX = cardX + (cardWidth - assembledLegsWidth) / 2;
+
+        image(assembledLegs, assembledX, assembledLegsY, assembledLegsWidth, assembledLegsHeight);
+    }
+
+    if (assembledChest !== null) {
+        let assembledX = cardX + (cardWidth - assembledChestWidth) / 2;
+
+        image(assembledChest, assembledX, assembledChestY, assembledChestWidth, assembledChestHeight);
+    }
+
+
+    if (assembledLegs !== null) {
+        let assembledX = cardX + (cardWidth - assembledLegsWidth) / 2;
+
+        image(assembledLegs, assembledX, assembledLegsY, assembledLegsWidth, assembledLegsHeight);
+    }
 
 
      //function calls
