@@ -22,6 +22,10 @@ let cardHeight;
 let cardX;
 let cardY;
 
+let assembledHeadWidth = 100;
+let assembledChestWidth = 180;
+let assembledLegsWidth = 150;
+
 //stores the image that the user catches 
 let selectedImage= null;
 // this will help identify and manipulate the coordinates in the arrays
@@ -96,46 +100,32 @@ function draw() {
     //display the card
     image(assemblyCard, cardX, cardY, cardWidth, cardHeight);
 
+    let assembledHeadWidth = 100;
+    let assembledChestWidth = 180;
+    let assembledLegsWidth = 150;
+
     // display the assembled head only after a successfull drop 
     if (assembledHead !== null) {
         
-        //set the width and calculate the proportinal height 
-        let assembledWidth = 120;
-        let assembledHeight = assembledWidth * assembledHead.height / assembledHead.width;
-
-        //center the head horizontally inside the tarot card
-        let assembledX = cardX + (cardWidth - assembledWidth)/ 2;
-
-        //position the head in the upper section of the card 
-        let assembledY = cardY + cardHeight * 0.20; // this positions the head 20% of the way down the tarot card no matter its dimensions 
-        image(assembledHead, assembledX, assembledY, assembledWidth, assembledHeight)
+        assembledHeadHeight = assembledHeadWidth * assembledHead.height / assembledHead.width;
     }
 
     if (assembledChest !== null) {
-        //set the width and calculate the proportinal height 
-        let assembledWidth = 120;
-        let assembledHeight = assembledWidth * assembledChest.height / assembledChest.width;
-
-        //center the head horizontally inside the tarot card
-        let assembledX = cardX + (cardWidth - assembledWidth)/ 2;
-
-        //position the head in the upper section of the card 
-        let assembledY = cardY + cardHeight * 0.40; // this positions the head 40% of the way down the tarot card no matter its dimensions 
-        image(assembledChest, assembledX, assembledY, assembledWidth, assembledHeight)
+        
+        assembledChestHeight = assembledChestWidth * assembledChest.height / assembledChest.width;
     }
+    
 
     if (assembledLegs !== null) {
-        //set the width and calculate the proportinal height 
-        let assembledWidth = 120;
-        let assembledHeight = assembledWidth * assembledLegs.height / assembledLegs.width;
-
-        //center the head horizontally inside the tarot card
-        let assembledX = cardX + (cardWidth - assembledWidth)/ 2;
-
-        //position the head in the upper section of the card 
-        let assembledY = cardY + cardHeight * 0.60; // this positions the head 60% of the way down the tarot card no matter its dimensions 
-        image(assembledLegs, assembledX, assembledY, assembledWidth, assembledHeight)
+    
+        assembledLegsHeight = assembledLegsWidth * assembledLegs.height / assembledLegs.width;
     }
+
+    //vertical position of each assembled body part 
+    let assembledHeadY = cardY + cardHeaight * 0.15;
+    let assembledChestY = assembledHeadY + assembledHeadHeight;
+    let assembledLegsY = sassembledChestY + assembledChestHeight; 
+
 
      //function calls
     fallingImages(heads, headX, headY, assembledHead);
