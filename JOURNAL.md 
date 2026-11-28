@@ -38,3 +38,7 @@ After getting the images to appear, I started working in the animation. I worked
 Then I added the tarot card as the main space where the users are going to assemble the pieces. I think this is where I am trying more to diciffer the visual aspect of the game, because I thought on adding a tarot card because it could be interesting considering that tarot cards are associated with interpretations and predictions, and I could play around with this idea when giving the user a veredict about the character they created. 
 
 The last thing I tried to work on was the mouse interaction. I started experimention with collision detection to identify wheter the user is clicking on a specific image. Here I used a lot on console.log to test wheter the different parts of my code whre working. First to check if the program was recognizing the mouse clicks, then to identify the coordinates of each click, and finally to see which image the user was selecting. So, here is where I am; I will keep working on the mousePressed and hopefully not die in the process.
+
+
+Week 2 
+This week, 

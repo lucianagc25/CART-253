@@ -143,10 +143,10 @@ function draw() {
     }
 
 
-    if (assembledLegs !== null) {
-        let assembledX = cardX + (cardWidth - assembledLegsWidth) / 2;
+    if (assembledHead !== null) {
+        let assembledX = cardX + (cardWidth - assembledHeadWidth) / 2;
 
-        image(assembledLegs, assembledX, assembledLegsY, assembledLegsWidth, assembledLegsHeight);
+        image(assembledHead, assembledX, assembledHeadY, assembledHeadWidth, assembledHeadHeight);
     }
 
 
