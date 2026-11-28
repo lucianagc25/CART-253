@@ -249,16 +249,31 @@ function mouseReleased() {
 
         //collision detection between the mouse and the card 
         if (
-            selectedCategory === "head"&&
             mouseX > cardX &&
             mouseX < cardX + cardWidth &&
             mouseY > cardY &&
             mouseY < cardY + cardHeight
         ){
-
+            if(selectedCategory === "head") {
             //store the selected head as pard of the assembled character
             assembledHead = selectedImage;
+            }
 
+            else if (selectedCategory === "chest"){
+                assembledChest = selectedImage;
+            }
+
+            else if(selectedCategory === "legs"){
+                assembledLegs = selectedImage; 
+            }
+
+            //verify which body part was succesfully assembled 
+            console.log("siccesful drop:", selectedCategory)
+            
+        }
+
+        else{
+            console.log("unsuccesful drop");
         }
 
         //clear the selection so the image can fall again
