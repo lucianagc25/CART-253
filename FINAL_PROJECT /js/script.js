@@ -43,8 +43,6 @@ let assembledChest= null;
 let assembledLegs= null;
 
 
-
-
 //load all images before the sketch starts 
 function preload() {
 
@@ -156,8 +154,8 @@ function draw() {
     fallingImages(legs, legsX, legsY, assembledLegs);
 
 
+    displayPrompt();
 
-    
 }
 
 //"fallingImages()"- one reusable function. displays and moves the images (using parameneters)
@@ -238,9 +236,6 @@ function mousePressed() {
     if(catchImage(heads, headX, headY, assembledHead, "head")){
         return;
     }
-
-    
-     
 
 }
 
@@ -360,6 +355,21 @@ function catchImage(images, positionX, positionY, assembledImage, category) {
 
   return false; 
 
+}
+
+function displayPrompt() {
+    push();
+    fill(0);
+    textSize(16);
+    textAlign(CENTER, CENTER);
+    text(
+        "Build a human. Try not to dissapoint society.",
+        cardX + cardWidth * 0.1,
+        cardY + cardHeight * 0.82,
+        cardWidth * 0.8,
+        cardHeight * 0.15
+    );
+    pop();
 }
 
     
