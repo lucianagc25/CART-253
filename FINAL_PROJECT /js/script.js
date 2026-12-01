@@ -17,7 +17,7 @@ let legsX = [];
 let legsY = [];
 
 let assemblyCard;
-let cardWidth = 350;
+let cardWidth = 500;
 let cardHeight;
 let cardX;
 let cardY;
@@ -42,6 +42,8 @@ let assembledHead= null;
 let assembledChest= null;
 let assembledLegs= null;
 
+let fontJim; 
+
 
 //load all images before the sketch starts 
 function preload() {
@@ -58,7 +60,10 @@ function preload() {
         legs.push (loadImage("assets/images/legs/leg" + i + ".png"));
     }
 
-    assemblyCard = loadImage("assets/images/canvas/canvas.png");
+    assemblyCard = loadImage("assets/images/canvas/frame.png");
+
+
+    fontJim = loadFont("assets/fonts/JimNightshade-Regular.ttf")
 }
 
 
@@ -203,7 +208,7 @@ function fallingImages(images, positionX, positionY, assembledImage) {
 //place the images on the sides/ outside the canvas
 function randomSideX() {
 
-    let cardWidth = 350;
+  
     let cardX = (width - cardWidth) / 2;
 
     let imageWidth = 120;
@@ -360,14 +365,15 @@ function catchImage(images, positionX, positionY, assembledImage, category) {
 function displayPrompt() {
     push();
     fill(0);
-    textSize(16);
+    textFont(fontJim)
+    textSize(19);
     textAlign(CENTER, CENTER);
     text(
-        "Build a human. Try not to dissapoint society.",
-        cardX + cardWidth * 0.1,
-        cardY + cardHeight * 0.82,
-        cardWidth * 0.8,
-        cardHeight * 0.15
+        "Build a human. \nTry not to dissapoint society.",
+        cardX + cardWidth * 0.06,
+        cardY + cardHeight * 0.89,
+        cardWidth * 0.88,
+        cardHeight * 0.065
     );
     pop();
 }
