@@ -22,9 +22,9 @@ let cardHeight;
 let cardX;
 let cardY;
 
-let assembledHeadHeight = 110;
-let assembledChestHeight = 180;
-let assembledLegsHeight = 220;
+let assembledHeadHeight = 100;
+let assembledChestHeight = 160;
+let assembledLegsHeight = 200;
 
 //stores the image that the user catches 
 let selectedImage= null;
@@ -43,6 +43,10 @@ let assembledChest= null;
 let assembledLegs= null;
 
 let fontJim; 
+//this controls the transparency of the prompt
+let promptAlpha = 255;
+//track wheter the user hast started the game 
+let gamestarted = false;
 
 
 //load all images before the sketch starts 
@@ -127,7 +131,7 @@ function draw() {
     }
 
     //vertical position of each assembled body part 
-    let assembledHeadY = cardY + cardHeight * 0.12;
+    let assembledHeadY = cardY + cardHeight * 0.16;
     let assembledChestY = assembledHeadY + assembledHeadHeight - 35;
     let assembledLegsY = assembledChestY + assembledChestHeight - 40; 
 
@@ -364,16 +368,15 @@ function catchImage(images, positionX, positionY, assembledImage, category) {
 
 function displayPrompt() {
     push();
-    fill(0);
+    fill(0,255);
     textFont(fontJim)
     textSize(19);
     textAlign(CENTER, CENTER);
     text(
         "Build a human. \nTry not to dissapoint society.",
-        cardX + cardWidth * 0.06,
-        cardY + cardHeight * 0.89,
-        cardWidth * 0.88,
-        cardHeight * 0.065
+        cardX + cardWidth / 2,
+        cardY + cardHeight * 0.79,
+        
     );
     pop();
 }
