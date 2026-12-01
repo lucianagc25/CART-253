@@ -46,7 +46,7 @@ let fontJim;
 //this controls the transparency of the prompt
 let promptAlpha = 255;
 //track wheter the user hast started the game 
-let gamestarted = false;
+let gameStarted = false;
 
 
 //load all images before the sketch starts 
@@ -347,6 +347,8 @@ function catchImage(images, positionX, positionY, assembledImage, category) {
          selectedIndex = i;
          selectedCategory = category;
 
+         gameStarted = true;
+
          //calculate where inside the image the user is clicking
          offsetX = mouseX - positionX[i];
          offsetY = mouseY - positionY[i];
@@ -367,8 +369,16 @@ function catchImage(images, positionX, positionY, assembledImage, category) {
 }
 
 function displayPrompt() {
+
+    //gradually fade the prompt once the game starts
+    if (gameStarted === true && promptAlpha > 0){
+        //fading animation
+        promptAlpha = max(0, promptAlpha - 3)
+    }
+
+
     push();
-    fill(0,255);
+    fill(0, promptAlpha);
     textFont(fontJim)
     textSize(19);
     textAlign(CENTER, CENTER);
