@@ -70,6 +70,17 @@ let replayHeight = 50;
 let replayX;
 let replayY;
 
+//this store the doors imgs
+let door1;
+let door2;
+
+//controls the horizontal movement of the doors 
+let doorOffset = 0;
+
+//tracks the state of the opening animation 
+let doorsOpening = false;
+let doorsOpened = false;
+
 
 
 //load all images before the sketch starts 
@@ -96,6 +107,10 @@ function preload() {
     //load the json files befor the game starts 
     descriptionsData = loadJSON("assets/data/descriptions.json");
     moodsData = loadJSON("assets/data/moods.json");
+
+    //load door images 
+    door1 = loadImage("assets/images/doors/door1.png");
+    door2 = loadImage("assets/images/doors/door2.png");
 }
 
 
@@ -109,18 +124,18 @@ function setup() {
 function randomPositions(){
     //loop + array- random starting position 
     for (let i = 0; i < heads.length; i++) {
-        headX.push(randomSideX());
-        headY.push(random(-height, 0));
+        headX[i] = randomSideX();
+        headY[i] = random(-height, 0);
     }
 
     for (let i = 0; i < chest.length; i++) {
-        chestX.push(randomSideX());
-        chestY.push(random(-height, 0));
+        chestX[i] = randomSideX();
+        chestY[i] = random(-height, 0);
     }
 
     for (let i = 0; i < legs.length; i++) {
-        legsX.push(randomSideX());
-        legsY.push(random(-height, 0));
+        legsX[i] = randomSideX();
+        legsY[i] = random(-height, 0);
     }
 }
 
@@ -197,14 +212,18 @@ function draw() {
 
     //display falling images only while the game is active
     if (gameCompleted === false){
+
+    // the images only start falling once the doors are fully open 
+    if (doorsOpened === true){
      //function calls
     fallingImages(heads, headX, headY, assembledHead, 2);
     fallingImages(chest, chestX, chestY, assembledChest, 4);
     fallingImages(legs, legsX, legsY, assembledLegs,3);
-
+    }
 
     displayPrompt();
     }
+
     //display the label once the assemble is completed 
     else{
         displayOutcome();
@@ -213,6 +232,10 @@ function draw() {
         if (outcomeAlpha === 255){
             displayReplayButton();
         }
+    }
+
+    if (doorsOpened === false) {
+        displayDoors();
     }
 
 }
@@ -284,6 +307,12 @@ function randomSideX() {
 
 function mousePressed() {
 
+    //activate the opening animation
+    if (doorsOpened === false){
+        doorsOpening = true;
+        return;
+    }
+
     if(gameCompleted === true){
 
         //collision detection between the mouse and the replay button 
@@ -341,10 +370,8 @@ function mousePressed() {
         legsX[selectedIndex] = mouseX - offsetX;
         legsY[selectedIndex] = mouseY - offsetY;
         }
-
         
     }
-
         
 }
 
@@ -549,4 +576,29 @@ function resetGame() {
 
     //redistributes the images
     randomPositions();
+}
+function displayDoors(){
+
+    let doorScale = max(
+        (width/2) / door1.width,
+        height / door1.height
+    );
+
+    let doorWidth = door1.width * doorScale;
+    let doorHeight = door1.height * doorScale;
+
+    let doorY = (height - doorHeight) / 2;
+
+    //move the doors once the opening animation activated
+    if (doorsOpening === true){
+        doorOffset = min (doorOffset + 6, width / 2);
+
+        //this checks whether the doors have completely opened 
+        if (doorOffset >= width / 2){
+            doorsOpened = true;
+        }
+    }
+
+    image(door1, width / 2 - doorWidth -  doorOffset, doorY, doorWidth, doorHeight);
+    image(door2, width / 2 + doorOffset, doorY, doorWidth, doorHeight)
 }
