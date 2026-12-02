@@ -58,6 +58,7 @@ let selectedMood;
 
 //this will track whether the character as been completed
 let gameCompleted = false;
+let gameRestarting = false;
 
 //this controls the horizontal movement of the portrait 
 let cardOffset = 0;
@@ -80,6 +81,11 @@ let doorOffset = 0;
 //tracks the state of the opening animation 
 let doorsOpening = false;
 let doorsOpened = false;
+
+let cursorImg;
+
+let backgroundImg;
+
 
 
 
@@ -111,6 +117,9 @@ function preload() {
     //load door images 
     door1 = loadImage("assets/images/doors/door1.png");
     door2 = loadImage("assets/images/doors/door2.png");
+
+    cursorImg = loadImage("assets/images/cursor/curss.png");
+    backgroundImg = loadImage("assets/images/background/background.png");
 }
 
 
@@ -118,6 +127,8 @@ function setup() {
     createCanvas(windowWidth, windowHeight);
 
     randomPositions();
+
+    noCursor();
 
 }
 
@@ -143,20 +154,30 @@ function randomPositions(){
 function draw() {
     background('Dodgerblue');
 
+    displayBackground();
+
     //calculate the proportinal height of the tarot card/ now frame
     cardHeight = cardWidth * assemblyCard.height / assemblyCard.width;
 
-    //position to center the tarot card
-    cardX = (width -  cardWidth) / 2 - cardOffset;
-    cardY = (height - cardHeight) / 2;
     
     //move the portrait to the left when assembled completed
     //move 5 pixels per frame with a limit of 18% of the canvas width
-    if (gameCompleted === true) {
+    if (gameRestarting === true) {
+        cardOffset = max(cardOffset - 5, 0);
+
+        if (cardOffset === 0) {
+            resetGame();
+            gameRestarting = false;
+        }
+    }   
+     else if (gameCompleted === true) {
         cardOffset = min(cardOffset + 5, width * 0.18);
-    }                 
+    }              
     //min() prevents the frame from moving too far
 
+     //position to center the tarot card
+    cardX = (width -  cardWidth) / 2 - cardOffset;
+    cardY = (height - cardHeight) / 2;
 
     //display the card
     image(assemblyCard, cardX, cardY, cardWidth, cardHeight);
@@ -225,18 +246,24 @@ function draw() {
     }
 
     //display the label once the assemble is completed 
-    else{
+    else if (gameRestarting === false) {
+
         displayOutcome();
 
-        //displays the replay button after the label finished fading in 
         if (outcomeAlpha === 255){
             displayReplayButton();
         }
+       
     }
 
     if (doorsOpened === false) {
         displayDoors();
     }
+
+    let cursorWidth = 20;
+    let cursorHeight = cursorWidth * cursorImg.height / cursorImg.width;
+
+    image(cursorImg, mouseX, mouseY, cursorWidth, cursorHeight);
 
 }
 
@@ -323,7 +350,7 @@ function mousePressed() {
             mouseY > replayY &&
             mouseY < replayY + replayHeight
         ){
-            resetGame();
+            gameRestarting = true;
         }
 
         return;
@@ -601,4 +628,20 @@ function displayDoors(){
 
     image(door1, width / 2 - doorWidth -  doorOffset, doorY, doorWidth, doorHeight);
     image(door2, width / 2 + doorOffset, doorY, doorWidth, doorHeight)
+}
+
+function displayBackground() {
+
+    let bgScale = max(
+        width / backgroundImg.width,
+        height / backgroundImg.height
+    );
+
+    let bgWidth = backgroundImg.width * bgScale;
+    let bgHeight = backgroundImg.height * bgScale;
+
+    let bgX = (width - bgWidth) / 2;
+    let bgY = (height - bgHeight) / 2;
+
+    image(backgroundImg, bgX, bgY, bgWidth, bgHeight);
 }
