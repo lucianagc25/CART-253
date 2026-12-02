@@ -71,6 +71,7 @@ let replayX;
 let replayY;
 
 
+
 //load all images before the sketch starts 
 function preload() {
 
@@ -197,9 +198,9 @@ function draw() {
     //display falling images only while the game is active
     if (gameCompleted === false){
      //function calls
-    fallingImages(heads, headX, headY, assembledHead);
-    fallingImages(chest, chestX, chestY, assembledChest);
-    fallingImages(legs, legsX, legsY, assembledLegs);
+    fallingImages(heads, headX, headY, assembledHead, 2);
+    fallingImages(chest, chestX, chestY, assembledChest, 4);
+    fallingImages(legs, legsX, legsY, assembledLegs,3);
 
 
     displayPrompt();
@@ -241,7 +242,7 @@ function fallingImages(images, positionX, positionY, assembledImage, speed) {
     //keep the head falling until it passes the bottom 
     if (positionY[i] < height) {
         
-        positionY[i] = positionY[i] + 2;
+        positionY[i] = positionY[i] + speed;
     }
 
     else {
