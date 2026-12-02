@@ -101,6 +101,11 @@ function preload() {
 function setup() {
     createCanvas(windowWidth, windowHeight);
 
+    randomPositions();
+
+}
+
+function randomPositions(){
     //loop + array- random starting position 
     for (let i = 0; i < heads.length; i++) {
         headX.push(randomSideX());
@@ -116,7 +121,6 @@ function setup() {
         legsX.push(randomSideX());
         legsY.push(random(-height, 0));
     }
-
 }
 
 
@@ -213,7 +217,7 @@ function draw() {
 }
 
 //"fallingImages()"- one reusable function. displays and moves the images (using parameneters)
-function fallingImages(images, positionX, positionY, assembledImage) {
+function fallingImages(images, positionX, positionY, assembledImage, speed) {
 
     for(let i = 0; i < images.length; i++) {
 
@@ -286,10 +290,10 @@ function mousePressed() {
             outcomeAlpha === 255 &&
             mouseX > replayX &&
             mouseX < replayX + replayWidth &&
-            mouseY < replayY &&
+            mouseY > replayY &&
             mouseY < replayY + replayHeight
         ){
-            console.log("Replay button clicked");
+            resetGame();
         }
 
         return;
@@ -480,7 +484,7 @@ function displayOutcome() {
     //starts fading in the label once the assemble is completed 
     if (cardOffset >= width * 0.18) {
         //tis will increase the opacity gradually without exceeding 255
-        outcomeAlpha = min(outcomeAlpha + 4, 255)
+        outcomeAlpha = min(outcomeAlpha + 20, 255)
     }
 
     push();
@@ -503,13 +507,13 @@ function displayOutcome() {
 function displayReplayButton(){
 
     replayX = width * 0.75 - replayWidth / 2;
-    replayY = height / 2+ 150;
+    replayY = height / 2 + 150;
 
     push();
 
     fill(255,245,220);
     stroke(0);
-    stokeWeight(2);
+    strokeWeight(2);
     rect(replayX, replayY, replayWidth, replayHeight);
 
     noStroke();
@@ -524,4 +528,24 @@ function displayReplayButton(){
         replayY + replayHeight / 2
     );
     pop();
+}
+
+function resetGame() {
+
+    //removes the assembled charecter 
+    assembledHead = null;
+    assembledChest = null;
+    assembledLegs = null;
+
+    //resets the game 
+    gameStarted = false;
+    gameCompleted = false;
+
+    //resets the animation
+    cardOffset = 0;
+    promptAlpha = 255;
+    outcomeAlpha = 0;
+
+    //redistributes the images
+    randomPositions();
 }
