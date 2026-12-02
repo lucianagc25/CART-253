@@ -48,6 +48,18 @@ let promptAlpha = 255;
 //track wheter the user hast started the game 
 let gameStarted = false;
 
+//stotes the json files
+let descriptionsData;
+let moodsData
+
+//stores the randomly selected words
+let selectedDescription;
+let selectedMood;
+
+//this will track whether the character as been completed
+let gameCompleted = false;
+
+
 
 //load all images before the sketch starts 
 function preload() {
@@ -67,7 +79,11 @@ function preload() {
     assemblyCard = loadImage("assets/images/canvas/frame.png");
 
 
-    fontJim = loadFont("assets/fonts/JimNightshade-Regular.ttf")
+    fontJim = loadFont("assets/fonts/JimNightshade-Regular.ttf");
+
+    //load the json files befor the game starts 
+    descriptionsData = loadJSON("assets/data/descriptions.json");
+    moodsData = loadJSON("assets/data/moods.json");
 }
 
 
@@ -90,7 +106,9 @@ function setup() {
         legsY.push(random(-height, 0));
     }
 
-    
+    //teporarelly 
+    console.log(descriptionsData);
+    console.log(moodsData);
 
 }
 
@@ -385,7 +403,7 @@ function displayPrompt() {
     text(
         "Build a human. \nTry not to dissapoint society.",
         cardX + cardWidth / 2,
-        cardY + cardHeight * 0.79,
+        cardY + cardHeight / 2,
         
     );
     pop();
