@@ -50,7 +50,7 @@ let gameStarted = false;
 
 //stotes the json files
 let descriptionsData;
-let moodsData
+let moodsData;
 
 //stores the randomly selected words
 let selectedDescription;
@@ -105,10 +105,6 @@ function setup() {
         legsX.push(randomSideX());
         legsY.push(random(-height, 0));
     }
-
-    //teporarelly 
-    console.log(descriptionsData);
-    console.log(moodsData);
 
 }
 
@@ -408,5 +404,6 @@ function displayPrompt() {
     );
     pop();
 }
+
 
     
