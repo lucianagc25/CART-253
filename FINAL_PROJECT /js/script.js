@@ -64,6 +64,11 @@ let cardOffset = 0;
 //fade in of outcome
 let outcomeAlpha = 0;
 
+//dimensions and position of the relay button
+let replayWidth = 300;
+let replayHeight = 50;
+let replayX;
+let replayY;
 
 
 //load all images before the sketch starts 
@@ -198,6 +203,11 @@ function draw() {
     //display the label once the assemble is completed 
     else{
         displayOutcome();
+
+        //displays the replay button after the label finished fading in 
+        if (outcomeAlpha === 255){
+            displayReplayButton();
+        }
     }
 
 }
@@ -270,6 +280,18 @@ function randomSideX() {
 function mousePressed() {
 
     if(gameCompleted === true){
+
+        //collision detection between the mouse and the replay button 
+        if (
+            outcomeAlpha === 255 &&
+            mouseX > replayX &&
+            mouseX < replayX + replayWidth &&
+            mouseY < replayY &&
+            mouseY < replayY + replayHeight
+        ){
+            console.log("Replay button clicked");
+        }
+
         return;
     }
 
@@ -478,3 +500,28 @@ function displayOutcome() {
     pop();
 }
     
+function displayReplayButton(){
+
+    replayX = width * 0.75 - replayWidth / 2;
+    replayY = height / 2+ 150;
+
+    push();
+
+    fill(255,245,220);
+    stroke(0);
+    stokeWeight(2);
+    rect(replayX, replayY, replayWidth, replayHeight);
+
+    noStroke();
+    fill(0);
+    textFont(fontJim);
+    textSize(20);
+    textAlign(CENTER,CENTER);
+    
+    text(
+        "Attempt humanity again",
+        replayX + replayWidth / 2,
+        replayY + replayHeight / 2
+    );
+    pop();
+}
