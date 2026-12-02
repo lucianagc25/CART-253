@@ -1,4 +1,8 @@
 
+//Welcome to UNQUALIFIED 
+//By Luciana Garcia Cadillo
+
+//An interactive collage game where player catch and assemble falling body parts to create a "human"
 
 "use strict";
 
