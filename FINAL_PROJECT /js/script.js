@@ -59,6 +59,9 @@ let selectedMood;
 //this will track whether the character as been completed
 let gameCompleted = false;
 
+//this controls the horizontal movement of the portrait 
+let cardOffset = 0;
+
 
 
 //load all images before the sketch starts 
@@ -116,7 +119,7 @@ function draw() {
     cardHeight = cardWidth * assemblyCard.height / assemblyCard.width;
 
     //position to center the tarot card
-    cardX = (width -  cardWidth) / 2;
+    cardX = (width -  cardWidth) / 2 - cardOffset;
     cardY = (height - cardHeight) / 2;
     //display the card
     image(assemblyCard, cardX, cardY, cardWidth, cardHeight);
@@ -170,7 +173,8 @@ function draw() {
         image(assembledHead, assembledX, assembledHeadY, assembledHeadWidth, assembledHeadHeight);
     }
 
-
+    //display falling images only while the game is active
+    if (gameCompleted === true){
      //function calls
     fallingImages(heads, headX, headY, assembledHead);
     fallingImages(chest, chestX, chestY, assembledChest);
@@ -178,6 +182,7 @@ function draw() {
 
 
     displayPrompt();
+    }
 
 }
 
@@ -247,6 +252,10 @@ function randomSideX() {
 
 
 function mousePressed() {
+
+    if(gameCompleted === true){
+        return;
+    }
 
     if (catchImage(legs, legsX, legsY, assembledLegs, "legs")){
         return;
@@ -322,7 +331,8 @@ function mouseReleased() {
             }
 
             //verify which body part was succesfully assembled 
-            console.log("siccesful drop:", selectedCategory)
+            console.log("successful drop:", selectedCategory);
+            checkCompletion();
             
         }
 
@@ -405,5 +415,22 @@ function displayPrompt() {
     pop();
 }
 
+function checkCompletion() {
 
+    if (
+        assembledHead !== null &&
+        assembledChest !== null &&
+        assembledLegs !== null &&
+        gameCompleted === false
+    ){
+
+        selectedDescription = random(descriptionsData.descriptions);
+        selectedMood = random(moodsData.moods);
+        
+        gameCompleted = true;
+
+        console.log("Character completed!");
+        console.log(selectedDescription + " & " + selectedMood);
+    }
+}
     
