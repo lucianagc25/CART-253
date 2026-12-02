@@ -61,13 +61,16 @@ let gameCompleted = false;
 
 //this controls the horizontal movement of the portrait 
 let cardOffset = 0;
+//fade in of outcome
+let outcomeAlpha = 0;
 
 
 
 //load all images before the sketch starts 
 function preload() {
 
-    //load the 6 head and chest images - loop+array
+    
+    //load the 6 head images in random starting position
     for (let i = 1; i<=6; i++){
         heads.push(loadImage("assets/images/head/head" + i + ".png"));
         chest.push(loadImage("assets/images/chest/torso" + i + ".png"
@@ -82,7 +85,7 @@ function preload() {
     assemblyCard = loadImage("assets/images/canvas/frame.png");
 
 
-    fontJim = loadFont("assets/fonts/JimNightshade-Regular.ttf");
+    fontJim = loadFont("assets/fonts/Lacquer-Regular.ttf");
 
     //load the json files befor the game starts 
     descriptionsData = loadJSON("assets/data/descriptions.json");
@@ -115,12 +118,21 @@ function setup() {
 function draw() {
     background('Dodgerblue');
 
-    //calculate the proportinal height of the tarot card 
+    //calculate the proportinal height of the tarot card/ now frame
     cardHeight = cardWidth * assemblyCard.height / assemblyCard.width;
 
     //position to center the tarot card
     cardX = (width -  cardWidth) / 2 - cardOffset;
     cardY = (height - cardHeight) / 2;
+    
+    //move the portrait to the left when assembled completed
+    //move 5 pixels per frame with a limit of 18% of the canvas width
+    if (gameCompleted === true) {
+        cardOffset = min(cardOffset + 5, width * 0.18);
+    }                 
+    //min() prevents the frame from moving too far
+
+
     //display the card
     image(assemblyCard, cardX, cardY, cardWidth, cardHeight);
 
@@ -174,7 +186,7 @@ function draw() {
     }
 
     //display falling images only while the game is active
-    if (gameCompleted === true){
+    if (gameCompleted === false){
      //function calls
     fallingImages(heads, headX, headY, assembledHead);
     fallingImages(chest, chestX, chestY, assembledChest);
@@ -182,6 +194,10 @@ function draw() {
 
 
     displayPrompt();
+    }
+    //display the label once the assemble is completed 
+    else{
+        displayOutcome();
     }
 
 }
@@ -432,5 +448,33 @@ function checkCompletion() {
         console.log("Character completed!");
         console.log(selectedDescription + " & " + selectedMood);
     }
+}
+
+function displayOutcome() {
+
+    let labelX = width * 0.75;
+    let labelY = height / 2;
+     
+    //starts fading in the label once the assemble is completed 
+    if (cardOffset >= width * 0.18) {
+        //tis will increase the opacity gradually without exceeding 255
+        outcomeAlpha = min(outcomeAlpha + 4, 255)
+    }
+
+    push();
+    fill(0, outcomeAlpha);
+    textFont(fontJim)
+    textAlign(CENTER, CENTER);
+    //title of the portrait
+    textSize(65);
+    text("Portrait of a 'Human'", labelX, labelY - 80);
+    //combines the two random seleted words
+    textSize(52);
+    text(selectedDescription + " & " + selectedMood, labelX, labelY);
+    //just additional info abt the assembled piece 
+    textSize(32);
+    text("Mixed media, questionable decisions.", labelX, labelY + 60);
+    text("2026", labelX, labelY + 90)
+    pop();
 }
     
