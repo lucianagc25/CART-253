@@ -65,3 +65,14 @@ Arrays
 ![week6_img3](IMAGES/week7_img3.jpeg)
 
 
+UNQUALIFIED
+
+UQUALIFIED is an interctive game that reimagines the collaborative drawing activity called ""Le Cadavre Exquis". A digital experience in which players catch different body parts falling across the screen and combine them to create unconvetional characters. 
+
+The characters are ssembled within the picture frame, allowing the players to construct their own surreal portraits through unexpected combinations of body parts. Throughout the experience, the player recieves humorous and satirical feedback based on their creations. By combining absurdity, satire, humour, and interactivity, the game aims to create an entertaining experience that encourages players to experiment with ridiculous combinations and enjoy their own creative creations.  
+
+![UNQ.1](IMAGES/UNQ.1.jpeg)
+
+![UNQ.2](IMAGES/UNQ.2.jpeg)
+
+![UNQ.3](IMAGES/UNQ.3.jpeg)
