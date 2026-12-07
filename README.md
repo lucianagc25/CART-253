@@ -65,9 +65,15 @@ Arrays
 ![week6_img3](IMAGES/week7_img3.jpeg)
 
 
+
+FINAL PROJECT
+
+[Reflective Journal](JOURNAL.md )
+
+
 UNQUALIFIED
 
-UQUALIFIED is an interctive game that reimagines the collaborative drawing activity called ""Le Cadavre Exquis". A digital experience in which players catch different body parts falling across the screen and combine them to create unconvetional characters. 
+Uqualified is an interctive game that reimagines the collaborative drawing activity called ""Le Cadavre Exquis". A digital experience in which players catch different body parts falling across the screen and combine them to create unconvetional characters. 
 
 The characters are ssembled within the picture frame, allowing the players to construct their own surreal portraits through unexpected combinations of body parts. Throughout the experience, the player recieves humorous and satirical feedback based on their creations. By combining absurdity, satire, humour, and interactivity, the game aims to create an entertaining experience that encourages players to experiment with ridiculous combinations and enjoy their own creative creations.  
 
@@ -76,6 +82,16 @@ The characters are ssembled within the picture frame, allowing the players to co
 ![UNQ.2](IMAGES/UNQ.2.jpeg)
 
 ![UNQ.3](IMAGES/UNQ.3.jpeg)
+
+
+
+Links 
+
+[View online](https://lucianagc25.github.io/CART-253/FINAL_PROJECT)
+
+
+[View code](https://github.com/lucianagc25/CART-253/tree/main/FINAL_PROJECT)
+
 
 
 Inspiration
@@ -89,3 +105,23 @@ Sketches and Ideas
 ![SCAN2](IMAGES/SCAN2.jpeg)
 
 ![SCAN3](IMAGES/SCAN3.jpeg)
+
+
+
+Screenshots 
+
+Some screenshots of some problems that I had to solve, which I wrote about in my journal.
+
+![SS1](SS1.jpeg)
+*Initial problems with the images, they were not proportinal and too big 
+
+![SS2](SS2.jpeg)
+![SS3](SS3.jpeg)
+*The different dimensions of the image files were affecting how the body parts appeared, decause some of them had transparent spacing. I fixed it by going back to Photoshop and cutting the images and also had to change some images. 
+
+![SS4](SS4.jpeg)
+*Here I used console.log to test wheter the collision detectionwas working correctly, so if the program was recognizing what image was selected, and also if it was successfully dropped. 
+
+![SS5](SS5.jpeg)
+*The image was squished, then solved it make the cover the entire canvas by scailing it while maintining its origial proportions. 
+
