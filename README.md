@@ -68,7 +68,7 @@ Arrays
 
 FINAL PROJECT
 
-[Reflective Journal](https://github.com/lucianagc25/CART-253/blob/main/JOURNAL.md%20)
+[Reflective Journal](JOURNAL.md)
 
 
 UNQUALIFIED
