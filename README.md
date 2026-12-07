@@ -112,16 +112,16 @@ Screenshots
 
 Some screenshots of some problems that I had to solve, which I wrote about in my journal.
 
-![SCREENS1](SREENS1.png)
+![SCREENS1](IMAGES/SREENS1.png)
 *Initial problems with the images, they were not proportinal and too big 
 
-![SS2](SS2.jpeg)
-![SS3](SS3.jpeg)
+![SS2](IMAGES/SS2.jpeg)
+![SS3](IMAGES/SS3.jpeg)
 *The different dimensions of the image files were affecting how the body parts appeared, decause some of them had transparent spacing. I fixed it by going back to Photoshop and cutting the images and also had to change some images. 
 
-![SS4](SS4.jpeg)
+![SS4](IMAGES/SS4.jpeg)
 *Here I used console.log to test wheter the collision detectionwas working correctly, so if the program was recognizing what image was selected, and also if it was successfully dropped. 
 
-![SS5](SS5.jpeg)
+![SS5](IMAGES/SS5.jpeg)
 *The image was squished, then solved it make the cover the entire canvas by scailing it while maintining its origial proportions. 
 
