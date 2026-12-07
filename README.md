@@ -76,3 +76,16 @@ The characters are ssembled within the picture frame, allowing the players to co
 ![UNQ.2](IMAGES/UNQ.2.jpeg)
 
 ![UNQ.3](IMAGES/UNQ.3.jpeg)
+
+
+Inspiration
+
+![INSPO](IMAGES/INSPO.jpeg)
+
+Sketches and Ideas
+
+![SCAN1](IMAGES/SCAN1.jpeg)
+
+![SCAN2](IMAGES/SCAN2.jpeg)
+
+![SCAN3](IMAGES/SCAN3.jpeg)
