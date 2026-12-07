@@ -112,7 +112,7 @@ Screenshots
 
 Some screenshots of some problems that I had to solve, which I wrote about in my journal.
 
-![SCREENS1](SREENS1.jpeg)
+![SCREENS1](SREENS1.png)
 *Initial problems with the images, they were not proportinal and too big 
 
 ![SS2](SS2.jpeg)
